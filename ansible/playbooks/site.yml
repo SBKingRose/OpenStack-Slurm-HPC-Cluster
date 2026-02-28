@@ -1,0 +1,25 @@
+---
+# Full Slurm cluster deployment
+# Usage: ansible-playbook -i ../inventory/openstack.yml site.yml
+
+# For multi-node: generate Munge key on controller, then distribute to computes
+# (e.g. run munge role on controller only with generate_key=true, fetch key, then deploy to computes)
+- name: Deploy Munge on all nodes
+  hosts: all
+  become: true
+  roles:
+    - role: ../roles/munge
+
+- name: Deploy Slurm controller
+  hosts: slurm_controller
+  become: true
+  roles:
+    - role: ../roles/slurm_controller
+
+- name: Deploy Slurm compute nodes
+  hosts: slurm_compute
+  become: true
+  roles:
+    - role: ../roles/slurm_compute
+      vars:
+        slurm_controller_host: "{{ groups['slurm_controller'][0] }}"

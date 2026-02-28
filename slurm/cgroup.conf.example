@@ -1,0 +1,6 @@
+# Cgroup configuration - copy to cgroup.conf and tune as needed
+CgroupAutomount=yes
+ConstrainCores=yes
+ConstrainRAMSpace=yes
+ConstrainSwapSpace=yes
+ConstrainDevices=yes

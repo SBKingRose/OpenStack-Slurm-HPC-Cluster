@@ -1,0 +1,39 @@
+---
+- name: Install Slurm controller packages
+  apt:
+    name:
+      - slurm-wlm
+      - slurm-wlm-doc
+      - slurmctld
+      - slurm-client
+    state: present
+    update_cache: true
+
+- name: Create Slurm state directory
+  file:
+    path: /var/spool/slurm/ctld
+    state: directory
+    owner: slurm
+    group: slurm
+    mode: "0755"
+
+- name: Deploy slurm.conf
+  copy:
+    src: ../../../../slurm/slurm.conf
+    dest: /etc/slurm/slurm.conf
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable and start slurmctld
+  systemd:
+    name: slurmctld
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: Wait for slurmctld to be ready
+  wait_for:
+    path: /var/run/slurmctld.pid
+    state: present
+    timeout: 30

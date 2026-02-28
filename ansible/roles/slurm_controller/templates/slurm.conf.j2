@@ -1,0 +1,16 @@
+# Rendered from slurm/slurm.conf - controller role can override with this template if needed
+ClusterName=slurm-hpc
+SlurmctldHost={{ ansible_hostname }}
+SlurmctldPort=6817
+SlurmdPort=6818
+AuthType=auth/munge
+CryptoType=crypto/munge
+StateSaveLocation=/var/spool/slurm/ctld
+SlurmctldPidFile=/var/run/slurmctld.pid
+SlurmdPidFile=/var/run/slurmd.pid
+SlurmctldDebug=info
+SlurmdDebug=info
+SchedulerType=sched/backfill
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core
+PartitionName=compute Nodes=ALL Default=YES MaxTime=INFINITE State=UP

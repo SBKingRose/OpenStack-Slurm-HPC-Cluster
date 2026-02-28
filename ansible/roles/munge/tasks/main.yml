@@ -1,0 +1,44 @@
+---
+- name: Install Munge
+  apt:
+    name: munge
+    state: present
+    update_cache: true
+
+- name: Ensure Munge key directory
+  file:
+    path: /etc/munge
+    state: directory
+    mode: "0711"
+    owner: munge
+    group: munge
+
+- name: Install Munge key (when provided via var)
+  copy:
+    content: "{{ munge_key_content | b64decode }}"
+    dest: /etc/munge/munge.key
+    mode: "0400"
+    owner: munge
+    group: munge
+  when: munge_key_content is defined and munge_key_content | length > 0
+
+- name: Generate Munge key on this node if not provided
+  command: dd if=/dev/urandom bs=1 count=1024 of=/etc/munge/munge.key
+  args:
+    creates: /etc/munge/munge.key
+  when: not (munge_key_content is defined and munge_key_content | length > 0)
+  changed_when: false
+
+- name: Set Munge key permissions
+  file:
+    path: /etc/munge/munge.key
+    mode: "0400"
+    owner: munge
+    group: munge
+
+- name: Enable and start Munge
+  systemd:
+    name: munge
+    state: started
+    enabled: true
+    daemon_reload: true

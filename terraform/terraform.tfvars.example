@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and fill in. Do not commit terraform.tfvars.
+
+os_auth_url         = "https://keystone.example.com:5000/v3"
+os_region           = "regionOne"
+os_project_name     = "your-project"
+os_user_domain_name = "Default"
+os_project_domain_name = "Default"
+os_username         = "your-username"
+os_password         = "your-password"
+
+external_network_name = "public"
+image_name            = "Ubuntu 22.04"
+flavor_controller     = "m1.medium"
+flavor_compute        = "m1.large"
+compute_node_count    = 2
+ssh_key_path          = "~/.ssh/id_rsa.pub"
+allowed_cidrs         = ["YOUR_OFFICE_OR_VPN_CIDR/32"]

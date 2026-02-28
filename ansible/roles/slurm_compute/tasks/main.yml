@@ -1,0 +1,39 @@
+---
+- name: Install Slurm compute packages
+  apt:
+    name:
+      - slurm-wlm
+      - slurmd
+      - slurm-client
+    state: present
+    update_cache: true
+
+- name: Create Slurm state directory
+  file:
+    path: /var/spool/slurm/d
+    state: directory
+    owner: slurm
+    group: slurm
+    mode: "0755"
+
+- name: Deploy slurm.conf (must match controller)
+  copy:
+    src: ../../../../slurm/slurm.conf
+    dest: /etc/slurm/slurm.conf
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Configure slurmd to use controller hostname
+  lineinfile:
+    path: /etc/default/slurmctld
+    regexp: "^#?SLURMCTLD_OPTIONS"
+    line: "# SLURMCTLD runs on controller only"
+  ignore_errors: true
+
+- name: Enable and start slurmd
+  systemd:
+    name: slurmd
+    state: started
+    enabled: true
+    daemon_reload: true
